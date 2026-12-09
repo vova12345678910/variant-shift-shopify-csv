@@ -1,0 +1,23 @@
+# Variant Shift Shopify SKU Check
+
+[![Verify SKU fixtures](https://github.com/vova12345678910/variant-shift-shopify-csv/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/vova12345678910/variant-shift-shopify-csv/actions/workflows/verify.yml?query=branch%3Amain)
+
+[Try the editable Shopify option-change example](https://developer-release-checks.peakedart9.chatgpt.site/variant-shift/).
+
+Check one Shopify product CSV for repeated nonempty SKUs. Matching is exact and case-sensitive, so the SKU values `001`, `1` and ` 001` stay distinct. Duplicate SKUs can be intentional. The checker reports their CSV record numbers for review. It reads legacy `Variant SKU` and current `SKU` headers, including UTF-8 BOM, quoted commas and multiline fields.
+
+Run `python3 check.py products.csv` with Python 3.9 or later. Exit 0 means no duplicates, 1 means repeated SKUs, and 2 means unreadable or malformed input.
+
+After checkout, pass the path to one Shopify product CSV.
+
+```yaml
+- uses: vova12345678910/variant-shift-shopify-csv@bf5f21fbd7a4bbdc6b450bdc5c8c83ee73b03455
+  with:
+    candidate: products.csv
+```
+
+**Included sample guarantee.** The paid example compares three before and two after variants. It reports the option change from Ocean to Deep Ocean for SKU 001, the missing Green variant, and the cleared vendor and barcode. Baseline against itself produces zero findings.
+
+Variant Shift ($49 one-time agency license) compares two snapshots and exports an offline HTML review and JSON findings. It flags matching-handle overwrite risks, missing variants, ambiguous option/SKU matches and option changes. The buyer supplies two CSV files and chooses a new output directory.
+
+Read Shopify’s guidance on matching-handle overwrite, omitted columns and option value changes. [Shopify product imports](https://help.shopify.com/en/manual/products/import-export/import-products)
