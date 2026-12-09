@@ -16,6 +16,8 @@ After checkout, pass the path to one Shopify product CSV.
     candidate: products.csv
 ```
 
+[View the HTML report produced by the paid example](https://developer-release-checks.peakedart9.chatgpt.site/samples/variant-example.html).
+
 **Included sample guarantee.** The paid example compares three before and two after variants. It reports the option change from Ocean to Deep Ocean for SKU 001, the missing Green variant, and the cleared vendor and barcode. Baseline against itself produces zero findings.
 
 Variant Shift ($49 one-time agency license) compares two snapshots and exports an offline HTML review and JSON findings. It flags matching-handle overwrite risks, missing variants, ambiguous option/SKU matches and option changes. The buyer supplies two CSV files and chooses a new output directory.
