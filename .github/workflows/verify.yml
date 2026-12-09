@@ -1,0 +1,37 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write two SKU fixtures
+        run: |
+          printf '%s\n' 'Handle,Variant SKU' 'mug,001' 'plate,002' > clean.csv
+          printf '%s\n' 'Handle,Variant SKU' 'mug,001' 'plate,001' > repeat.csv
+      - name: Distinct SKUs pass
+        uses: ./
+        with:
+          candidate: clean.csv
+      - name: Repeated SKU produces a finding
+        id: repeated
+        uses: ./
+        continue-on-error: true
+        with:
+          candidate: repeat.csv
+      - name: Verify the finding
+        env:
+          OUTCOME: ${{ steps.repeated.outcome }}
+        run: |
+          test "$OUTCOME" = failure
+          code=0
+          python3 check.py repeat.csv > result || code=$?
+          test "$code" = 1
+          grep -F '1 repeated SKU groups.' result
+          grep -F "'001'" result
