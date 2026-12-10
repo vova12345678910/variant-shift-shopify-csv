@@ -8,12 +8,24 @@ Check one Shopify product CSV for repeated nonempty SKUs. Matching is exact and 
 
 Run `python3 check.py products.csv` with Python 3.9 or later. Exit 0 means no duplicates, 1 means repeated SKUs, and 2 means unreadable or malformed input.
 
-After checkout, pass the path to one Shopify product CSV.
+Try this two-row CSV locally with the free checker:
+
+```csv
+Handle,Variant SKU
+shirt,001
+coat,001
+```
+
+Save it as `products.csv` and run `python3 check.py products.csv`. The checker reports `'001' — records 2, 3` and exits 1. Change the coat SKU to `1` and rerun. The checker reports `0 repeated SKU groups.` and exits 0.
+
+To run the same check in GitHub Actions, commit the CSV to your repository and add these steps to a job:
 
 ```yaml
-- uses: vova12345678910/variant-shift-shopify-csv@bf5f21fbd7a4bbdc6b450bdc5c8c83ee73b03455
-  with:
-    candidate: products.csv
+steps:
+  - uses: actions/checkout@v4
+  - uses: vova12345678910/variant-shift-shopify-csv@bf5f21fbd7a4bbdc6b450bdc5c8c83ee73b03455
+    with:
+      candidate: products.csv
 ```
 
 [View the HTML report produced by the paid example](https://developer-release-checks.peakedart9.chatgpt.site/samples/variant-example.html).
