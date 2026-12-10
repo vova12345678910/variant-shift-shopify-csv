@@ -34,4 +34,6 @@ steps:
 
 Variant Shift ($49 one-time agency license) compares two snapshots and exports an offline HTML review and JSON findings. It flags matching-handle overwrite risks, missing variants, ambiguous option/SKU matches and option changes. The buyer supplies two CSV files and chooses a new output directory.
 
+[Buy Variant Shift Agency · $49 one-time license](https://app.lava.top/products/adc61fed-a162-4a59-b43f-2902aa189191)
+
 Read Shopify’s guidance on matching-handle overwrite, omitted columns and option value changes. [Shopify product imports](https://help.shopify.com/en/manual/products/import-export/import-products)
