@@ -1,0 +1,44 @@
+name: Publish standalone CLI 1.0.0
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-cli-1-0-0.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-cli-1-0-0
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch and verify the tested release files
+        env:
+          ORIGIN: https://developer-release-checks.peakedart9.chatgpt.site/cli-releases/variant-shift-shopify-csv
+        run: |
+          set -euo pipefail
+          curl --fail --show-error --silent --retry 2 "$ORIGIN/variant-shift-shopify-csv-cli-1.0.0.zip" -o 'variant-shift-shopify-csv-cli-1.0.0.zip'
+          curl --fail --show-error --silent --retry 2 "$ORIGIN/release-notes.md" -o release-notes.md
+          printf '%s  %s\n' '26070f3cbb169846a3482dd128459adf0609251b19540e7455836ec31d659ef3' 'variant-shift-shopify-csv-cli-1.0.0.zip' > SHA256SUMS
+          sha256sum --check SHA256SUMS
+          printf '%s  %s\n' '4251efe51c9283787318046af14ed2c0090889cf171baa2549d004a089373c08' release-notes.md | sha256sum --check
+      - name: Publish the verified CLI archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view cli-v1.0.0 >/dev/null 2>&1; then
+            echo 'Release already exists. Leaving its tag and assets intact.'
+            exit 0
+          fi
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GH_REPO/git/ref/tags/cli-v1.0.0")
+          if [ "$status" != 404 ]; then
+            echo "Tag check returned HTTP $status. Leaving the tag intact."
+            exit 1
+          fi
+          gh release create cli-v1.0.0 'variant-shift-shopify-csv-cli-1.0.0.zip' SHA256SUMS --target "$GITHUB_SHA" --title 'Standalone CLI 1.0.0' --notes-file release-notes.md --latest=false
