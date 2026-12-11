@@ -1,8 +1,65 @@
 # Variant Shift Shopify SKU Check
 
+Find repeated Shopify SKUs without losing leading zeros. The free Action reports exact CSV record numbers in one export.
+
+**[Try the browser demo](https://developer-release-checks.peakedart9.chatgpt.site/variant-shift/) · [Buy Variant Shift Agency for $49 once](https://app.lava.top/products/adc61fed-a162-4a59-b43f-2902aa189191)**
+
+**Paid edition** — Compare snapshots for missing variants, changed options and cleared fields. Export HTML and JSON.
+
+```text
+Before  [exit 1]  '001' — records 2, 3
+After   [exit 0]  0 repeated SKU groups.
+```
+
+Change the second SKU from 001 to 1. Confirm with the catalog owner before changing any real SKU.
+
+**Median 28.90 ms · p95 45.67 ms** · First output line shown for each run. 40 local processes on macOS ARM64, Python 3.11.0, corrected fixture, one warm-up. Includes process startup. Nearest-rank p95 is the 38th sorted duration. These timings describe this small check only.
+
 [![Verify SKU fixtures](https://github.com/vova12345678910/variant-shift-shopify-csv/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/vova12345678910/variant-shift-shopify-csv/actions/workflows/verify.yml?query=branch%3Amain)
 
-[Try the editable Shopify option-change example](https://developer-release-checks.peakedart9.chatgpt.site/variant-shift/).
+## Reproduce the result
+
+Run in a fresh clone using Bash. The example creates or replaces the named fixture files. The first check intentionally exits 1.
+
+```bash
+printf '%s' 'Handle,Variant SKU
+shirt,001
+coat,001
+' > products.csv
+python3 check.py products.csv
+printf '%s' 'Handle,Variant SKU
+shirt,001
+coat,1
+' > products.csv
+python3 check.py products.csv
+```
+
+## Run the free check in CI
+
+Save as `.github/workflows/release-check.yml`. Commit your input files or adjust the paths to your own checked-out data.
+
+```yaml
+name: Release check
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vova12345678910/variant-shift-shopify-csv@ff24a39269b9f134a00df97a2888e994a9340c1e
+        with:
+          candidate: 'products.csv'
+```
+
+## What the paid report adds
+
+The Agency fixture flags an option change from Ocean to Deep Ocean for SKU 001 and a missing Green variant. Comparing the baseline to itself clears the report.
+
+**Illustrative cost calculation** — At $60 per hour, avoiding 50 minutes of manual review is worth $50. Measure the actual time saved against your normal review.
+
+## File format and limitations
 
 Check one Shopify product CSV for repeated nonempty SKUs. Matching is exact and case-sensitive, so the SKU values `001`, `1` and ` 001` stay distinct. Duplicate SKUs can be intentional. The checker reports their CSV record numbers for review. It reads legacy `Variant SKU` and current `SKU` headers, including UTF-8 BOM, quoted commas and multiline fields.
 
@@ -17,16 +74,6 @@ coat,001
 ```
 
 Save it as `products.csv` and run `python3 check.py products.csv`. The checker reports `'001' — records 2, 3` and exits 1. Change the coat SKU to `1` and rerun. The checker reports `0 repeated SKU groups.` and exits 0.
-
-To run the same check in GitHub Actions, commit the CSV to your repository and add these steps to a job:
-
-```yaml
-steps:
-  - uses: actions/checkout@v4
-  - uses: vova12345678910/variant-shift-shopify-csv@bf5f21fbd7a4bbdc6b450bdc5c8c83ee73b03455
-    with:
-      candidate: products.csv
-```
 
 [View the HTML report produced by the paid example](https://developer-release-checks.peakedart9.chatgpt.site/samples/variant-example.html).
 
