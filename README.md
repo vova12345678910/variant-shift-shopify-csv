@@ -1,5 +1,8 @@
 # Variant Shift Shopify SKU Check
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-12654c.svg)](https://github.com/vova12345678910/variant-shift-shopify-csv/blob/main/LICENSE)
+Free checker and CLI under MIT. Paid downloads are licensed separately.
+
 Find repeated Shopify SKUs without losing leading zeros. The free Action reports exact CSV record numbers in one export.
 
 **[Try the browser demo](https://developer-release-checks.peakedart9.chatgpt.site/variant-shift/) · [Buy Variant Shift Agency for $49 once](https://app.lava.top/products/adc61fed-a162-4a59-b43f-2902aa189191)**

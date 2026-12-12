@@ -36,5 +36,5 @@ if __name__ == "__main__":
         print(f"{sku!r} — records {', '.join(map(str, records))}")
     print(f"{len(duplicates)} repeated SKU groups.")
     if duplicates:
-        print("If this check helped, star the Action or share feedback in Discussions: https://github.com/vova12345678910/variant-shift-shopify-csv/discussions")
+        print("Caught a bug before production? Star this free checker on GitHub: https://github.com/vova12345678910/variant-shift-shopify-csv")
     raise SystemExit(1 if duplicates else 0)
